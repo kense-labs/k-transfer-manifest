@@ -1,6 +1,6 @@
 namespace transfer_manifest;
 import std;
-import .internal.core;
+import .internal.transfer_manifest_core;
 
 struct ManifestSummary {
     ok:          bool = false,
@@ -44,15 +44,15 @@ fn read_manifest(doc: const u8[:], max_entries: i64) -> ManifestSummary {
                     return ManifestSummary { ok: false, rc: 2, .. };
                 }
                 let path = line[..b1];
-                let sz = core::parse_size(line[b1 + 1..b2]);
+                let sz = transfer_manifest_core::parse_size(line[b1 + 1..b2]);
                 let dig = line[b2 + 1..];
-                if !core::safe_rel_path(path) || sz < 0 || !core::is_hex_digest(dig) {
+                if !transfer_manifest_core::safe_rel_path(path) || sz < 0 || !transfer_manifest_core::is_hex_digest(dig) {
                     return ManifestSummary { ok: false, rc: 2, .. };
                 }
                 if entries >= max_entries {
                     return ManifestSummary { ok: false, rc: 4, .. };
                 }
-                let ph = core::hash_path(path);
+                let ph = transfer_manifest_core::hash_path(path);
                 for k in entries {
                     if seen[k] == ph {
                         return ManifestSummary { ok: false, rc: 3, .. };

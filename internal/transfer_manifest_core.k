@@ -1,4 +1,4 @@
-namespace core;
+namespace transfer_manifest_core;
 import std;
 
 fn safe_rel_path(p: const u8[:]) -> bool {
