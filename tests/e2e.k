@@ -20,5 +20,18 @@ fn main() {
     // 03: empty manifest succeeds with 0 entries
     let r0 = transfer_manifest::read_manifest("", 4);
     assert(r0.ok && r0.entry_count == 0 && r0.total_bytes == 0);
+    // diagnostic coverage
+    assert(transfer_manifest::manifest_diagnostic(0) == "ok");
+    assert(transfer_manifest::manifest_diagnostic(1) == "invalid_max_entries");
+    assert(transfer_manifest::manifest_diagnostic(2) == "malformed_manifest_entry");
+    assert(transfer_manifest::manifest_diagnostic(3) == "duplicate_manifest_path");
+    assert(transfer_manifest::manifest_diagnostic(4) == "manifest_entry_limit_exceeded");
+    assert(transfer_manifest::manifest_diagnostic(99) == "unknown_manifest_error");
+    assert(transfer_manifest::manifest_diagnostic(-1) == "unknown_manifest_error");
+    // edge coverage
+    let e5 = transfer_manifest::read_manifest(doc, 0);
+    assert(!e5.ok && e5.rc == 1 && transfer_manifest::manifest_diagnostic(e5.rc) == "invalid_max_entries");
+    let e6 = transfer_manifest::read_manifest("badline", 4);
+    assert(!e6.ok && e6.rc == 2);
     print("E2E OK");
 }
