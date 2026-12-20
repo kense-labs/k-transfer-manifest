@@ -1,6 +1,6 @@
 # k-transfer-manifest
 
-K0520 · 远程文件清单 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0520 · 远程文件清单 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 远程文件清单解析与完整性校验：校验相对安全路径（拒绝前导 / 与 ..）、去重、十六进制摘要与字节总计。
 
@@ -11,7 +11,7 @@ K0520 · 远程文件清单 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import transfer_manifest;`：
 
 ```sh
-k add kense-labs/k-transfer-manifest --version "^0.1.0"
+k add kense-labs/k-transfer-manifest --version "^0.1.1"
 k lock
 k audit
 ```
