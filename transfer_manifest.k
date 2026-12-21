@@ -9,7 +9,7 @@ struct ManifestSummary {
     total_bytes: i64  = 0,
 }
 
-fn manifest_diagnostic(rc: i64) -> const u8[:] {
+inline fn manifest_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_max_entries"; }
     if rc == 2 { return "malformed_manifest_entry"; }

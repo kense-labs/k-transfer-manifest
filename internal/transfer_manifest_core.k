@@ -1,7 +1,7 @@
 namespace transfer_manifest_core;
 import std;
 
-fn safe_rel_path(p: const u8[:]) -> bool {
+inline fn safe_rel_path(p: const u8[:]) -> bool {
     if p.len == 0 || p[0] == 47 { return false; }
     for i in p.len {
         if p[i] == 0 { return false; }
@@ -10,7 +10,7 @@ fn safe_rel_path(p: const u8[:]) -> bool {
     return true;
 }
 
-fn parse_size(s: const u8[:]) -> i64 {
+inline fn parse_size(s: const u8[:]) -> i64 {
     if s.len == 0 { return -1; }
     var v: i64 = 0;
     for i in s.len {
@@ -22,7 +22,7 @@ fn parse_size(s: const u8[:]) -> i64 {
     return v;
 }
 
-fn is_hex_digest(s: const u8[:]) -> bool {
+inline fn is_hex_digest(s: const u8[:]) -> bool {
     if s.len < 8 || s.len > 64 { return false; }
     for i in s.len {
         let c = s[i];
@@ -32,7 +32,7 @@ fn is_hex_digest(s: const u8[:]) -> bool {
     return true;
 }
 
-fn hash_path(p: const u8[:]) -> u64 {
+inline fn hash_path(p: const u8[:]) -> u64 {
     var h: u64 = 1469598103934665603;
     for i in p.len { h = (h ^ (p[i] as u64)) * 1099511628211; }
     return h;
